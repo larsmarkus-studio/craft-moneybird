@@ -1,0 +1,18 @@
+{# Shown after the "Who are you?" picker when the administration has several users: the sign-in
+   only finishes through the link mailed to the picked Moneybird user. The host app can override
+   this at templates/craft-moneybird/_confirm.twig. #}
+<!doctype html>
+<html lang="{{ craft.app.language }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ 'Moneybird'|t('craft-moneybird') }}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; }
+    </style>
+</head>
+<body>
+    <h1>{{ 'Check your inbox'|t('craft-moneybird') }}</h1>
+    <p>{{ 'We mailed a confirmation link to {email}. Open it within 15 minutes to finish signing in.'|t('craft-moneybird', {email: email}) }}</p>
+</body>
+</html>

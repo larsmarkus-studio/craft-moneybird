@@ -20,6 +20,11 @@ that turns trips into Moneybird receipts.
 - **Onboarding pickers** — when a user has access to more than one
   administration (or more than one Moneybird user), the plugin asks which one to
   use. Single-option cases are resolved automatically.
+- **Mailed confirmation** — Moneybird has no "who am I" endpoint, so in an
+  administration with several users the "Who are you?" answer is only a claim.
+  The sign-in then finishes through a link mailed to the picked Moneybird
+  user's address (15 minutes, template `craft-moneybird/_confirm`), unless the
+  session already is the Craft user linked to that Moneybird user.
 - **Multiple administrations per user** — a user can connect more than one
   administration; each gets its own token, and you switch the active one without
   re-authorising.

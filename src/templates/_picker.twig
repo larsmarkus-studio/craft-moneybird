@@ -28,7 +28,8 @@
         <fieldset>
             {% for option in options %}
                 <label>
-                    <input type="radio" name="selection" value="{{ option.id }}"{{ loop.first ? ' checked' }} required>
+                    {# No default for "Who are you?": pressing Continue must never claim to be the first person listed. #}
+                    <input type="radio" name="selection" value="{{ option.id }}"{{ type != 'user' and loop.first ? ' checked' }} required>
                     {{ option.label }}
                 </label>
             {% endfor %}
