@@ -411,7 +411,12 @@ class AuthController extends Controller
         $event->redirectUrl = $redirectUrl;
         $this->trigger(self::EVENT_OAUTH_CONNECTED, $event);
 
-        return $this->redirect($event->redirectUrl ?? UrlHelper::siteUrl());
+        // Never with the request's token: after a mailed confirmation it is still valid (3 uses), Craft
+        // adds it to the URLs it builds, and the landing page would run auth/confirm again.
+        return $this->redirect(UrlHelper::removeParam(
+            $event->redirectUrl ?? UrlHelper::siteUrl(),
+            Craft::$app->getConfig()->getGeneral()->tokenParam,
+        ));
     }
 
     private function createUser(?string $name, string $email): ?User

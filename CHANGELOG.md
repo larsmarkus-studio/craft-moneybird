@@ -1,5 +1,11 @@
 # Release Notes for Moneybird
 
+## Unreleased
+
+### Fixed
+- The redirect after a connect no longer carries the request's token. After a mailed confirmation
+  the token is still valid, so the landing page ran `auth/confirm` a second time.
+
 ## 0.2.3
 
 ### Security
