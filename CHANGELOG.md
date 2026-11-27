@@ -1,6 +1,6 @@
 # Release Notes for Moneybird
 
-## Unreleased
+## 0.2.4
 
 ### Fixed
 - The redirect after a connect no longer carries the request's token. After a mailed confirmation
